@@ -4,6 +4,8 @@
 
 ![Deskripsi 3D Chladni Render di menu Codex dalam bahasa Inggris di atas dan bahasa Mandarin dengan aksara sederhana di bawah](../images/skill-menu-before-after.png)
 
+[Lihat tiga perbandingan lainnya](#menu-comparisons)
+
 ## Instalasi
 
 Minta agen yang memiliki akses terminal untuk memasang alat ini dari repositori ini ke Codex dan menampilkan deskripsi dalam bahasa Indonesia. Untuk memasangnya sendiri, jalankan perintah berikut dengan Git dan Python 3.9 atau yang lebih baru.
@@ -29,3 +31,13 @@ Di Codex, ketik `$`, pilih `skill-menu-language`, lalu minta “Tampilkan dalam 
 Hanya bahasa yang dipilih yang disiapkan. Saat pertama kali digunakan, agen menerjemahkan deskripsi lokal yang belum tersedia dan menyimpannya untuk penggunaan berikutnya. Jika terminal menampilkan `translations_required`, berkas yang ditunjuk oleh `request_file` masih perlu diterjemahkan dan diimpor. Membuka menu berikutnya tidak menjalankan layanan terjemahan atau proses latar belakang.
 
 Sebagian deskripsi dari katalog jarak jauh dapat tetap memakai bahasa penerbit. Versi ini tidak mengubah deskripsi menu Claude Code.
+
+<a id="menu-comparisons"></a>
+
+## Contoh perbandingan deskripsi
+
+![Deskripsi plugin dalam bahasa Inggris dan Mandarin beraksara sederhana](../images/plugin-descriptions-en-zh.png)
+
+![Deskripsi keterampilan Word dan PDF dalam bahasa Inggris dan Spanyol](../images/skill-descriptions-en-es.png)
+
+![Pembuatan dan pemasangan keterampilan dalam bahasa Prancis dan Arab](../images/skill-descriptions-fr-ar.png)
