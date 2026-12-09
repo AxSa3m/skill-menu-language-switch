@@ -16,7 +16,10 @@ another supported host. Never infer a host from a project name.
 For a requested language, run `python skill_language.py --host HOST --language TAG`.
 Use `auto` for the system display language, `original` for restoration, or a
 BCP 47 tag. Running without a language refreshes the saved choice. Report the
-matched/changed/missing/error counts. Tell the user to reopen the native picker
+matched/changed/missing/error counts as local metadata counts. For Codex,
+both skill sidecars and local plugin menu manifests are covered. Remote
+plugin or skill summaries may come directly from the service and stay in their
+publisher's language even when the installed copy is localized. Tell the user to reopen the native picker
 or restart their client if it cached the old text.
 
 If translations are missing, use `--export-missing NEWFILE` with the same host,

@@ -85,6 +85,33 @@ class NativeMenuTest(unittest.TestCase):
         self.assertEqual(self.apply("claude", "ja")["status"], "no-display-only-adapter")
         self.assertEqual(self.skill.read_bytes(), self.original)
 
+    def test_plugin_menu_changes_one_string_and_restores(self):
+        path = self.skills / ".codex-plugin" / "plugin.json"
+        path.parent.mkdir()
+        original = (b'\xef\xbb\xbf{\r\n "name":"demo","description":"Search",'
+                    b'"apps":"./.app.json","interface":{"displayName":"Demo",'
+                    b'"shortDescription":"Search"}\r\n}\r\n')
+        path.write_bytes(original)
+        self.catalog.write_text(json.dumps({
+            menu.phrase_id("plugin:demo", "Search"): {"ja": "検索"}
+        }), encoding="utf8")
+        self.assertEqual(self.apply("codex", "ja")["changed"], 1)
+        self.assertEqual(path.read_bytes(), original.replace(b'"shortDescription":"Search"',
+                         '"shortDescription":"検索"'.encode()))
+        self.assertEqual(self.apply("codex", "ja")["changed"], 0)
+        self.apply("codex", "original")
+        self.assertEqual(path.read_bytes(), original)
+
+    def test_no_plugin_field_no_semantic_fallback(self):
+        self.assertIsNone(menu.plugin_display(self.skills / "plugin.json",
+                          b'{"name":"x","description":"Used for routing"}'))
+
+    def test_portable_plugin_changes_only_openai_extension(self):
+        data = b'{"name":"x","extensions":{"other":{"interface":{"shortDescription":"A"}},"com.openai":{"interface":{"shortDescription":"B"}}}}'
+        name, source, change = menu.plugin_display(self.skills / "plugin.json", data)
+        self.assertEqual((name, source), ("plugin:x", "B"))
+        self.assertEqual(change("译文"), data.replace(b'"B"', '"译文"'.encode()))
+
 
 if __name__ == "__main__":
     unittest.main()

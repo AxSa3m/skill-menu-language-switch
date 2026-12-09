@@ -41,11 +41,18 @@ python skill_language.py --host codex --language original
 
 | 宿主 | 写入的显示字段 | 验证情况 |
 |---|---|---|
-| **Codex** | 技能的 `agents/openai.yaml → interface.short_description` | Windows 桌面版的技能发现接口已读到中文；本地技能、gstack 及插件缓存中的 Adobe 示例已核对。 |
+| **Codex · `$` 技能** | `agents/openai.yaml → interface.short_description` | Windows 桌面版的本地技能发现接口已读到中文，包括 gstack。远程插件也可以向同一菜单提供独立的介绍。 |
+| **Codex · `@` 插件** | 插件清单的 `interface.shortDescription`，或可移植清单的 `extensions.com.openai.interface.shortDescription` | 本地插件目录接口已验证 Browser、Template Creator 和 REA 的中文介绍。远程目录提供的文案另见下文。 |
 | **Grok Build** | `SKILL.md` 元数据中的 `metadata.short-description` | 上游斜杠菜单源码优先使用该字段；本项目测试验证写入和逐字节恢复。尚未做 Grok 客户端实机验收。 |
 | **Claude Code** | 当前适配器跳过写入 | Claude 的 `description` 同时用于自动选择技能。可以通过 Claude 安装或操作其他宿主的适配器；本版不替换 Claude 自己的菜单简介。 |
 
 Codex 默认扫描个人技能、共享技能和本机插件缓存中每个包的最新数字版本。扫描数量可能包含缓存中未启用的插件和重复安装。Grok 默认处理 `~/.grok/skills`。要处理项目技能、Grok 自定义技能目录或兼容目录，显式传入 `--root PATH`；可重复指定，替代默认扫描范围。其他宿主需要确认它实际读取的显示字段后再适配。
+
+在 Codex 上，也会检查已安装的本地版本（`local`）、托管的 bundled 市场及 primary-runtime 市场来源。若要处理指定插件的介绍，`--root` 指向包含清单的插件根目录即可。插件 ID、名称、长描述、权限、MCP 配置与启动命令都保留原值。
+
+### 为什么同一个菜单仍可能出现英文？
+
+桌面客户端既可以从本地目录读取介绍，也可以直接显示远程发布记录中的介绍。后者的技能项可能没有本地文件路径。同一个 Adobe 技能的安装副本中可以是中文，而 `$` 里的灰字仍来自远程英文记录。`@` 中的 Sites 等远程插件也可能如此。输出中的 `matched`、`missing` 仅统计扫描到的本地元数据，不衡量屏幕上的翻译覆盖率。重启可以刷新本地文案，服务端记录仍由发布方提供。工具不会拦截网络请求或改写客户端程序来替换这些字符串。
 
 [Codex 技能文档](https://developers.openai.com/codex/skills/) · [Grok 技能格式](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md) · [Grok 斜杠菜单实现](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-shell/src/session/slash_commands.rs) · [Claude Code 技能格式](https://code.claude.com/docs/en/skills)
 

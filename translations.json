@@ -13,6 +13,13 @@
     "zh-CN": "用 Adobe Firefly 收集并整理视觉灵感板",
     "zh-TW": "用 Adobe Firefly 收集并整理視覺靈感板"
   },
+  "05a809db5f46b499b866371d2b03aa0fc28dd7f9a77202d1f5d33b9493b2f019": {
+    "en": "",
+    "ja": "HTMLを記述して動画をレンダリング",
+    "name": "plugin:hyperframes",
+    "zh-CN": "编写 HTML 并渲染视频",
+    "zh-TW": "編寫 HTML 并渲染視頻"
+  },
   "07fd5413f3098d5f1651212f16bc8324454cad63411437ffe5fabf4b461cc371": {
     "en": "",
     "ja": "CodexのインラインレビューとPR差分を整理",
@@ -97,6 +104,13 @@
     "zh-CN": "新建 Remotion 视频项目",
     "zh-TW": "新建 Remotion 視頻項目"
   },
+  "15e9a413227127978dca37821ea771ddcea0274b198f860e160dc1116de003c5": {
+    "en": "",
+    "ja": "文書を作成・編集",
+    "name": "plugin:documents",
+    "zh-CN": "创建和编辑文档",
+    "zh-TW": "創建和編輯文檔"
+  },
   "166521a34d5290c948fb015e89faa2589de3a99aa70620ba5f4a4ace3c073f9b": {
     "en": "Discover Feishu Open Platform APIs",
     "ja": "飛書オープンプラットフォームのAPIを検索",
@@ -145,6 +159,13 @@
     "name": "lark-workflow-meeting-summary",
     "zh-CN": "按时间范围汇总会议纪要并生成报告",
     "zh-TW": "按時間范圍匯總會議紀要并生成報告"
+  },
+  "1d1c41f06b8133db39c0a06bcbe668c2f78b7fb11a170b674ff94c9429fac1a8": {
+    "en": "",
+    "ja": "AIエージェントで動画を制作",
+    "name": "plugin:remotion",
+    "zh-CN": "用 AI 代理制作视频",
+    "zh-TW": "用 AI 代理制作視頻"
   },
   "1e02e531fc55f81c76c52102cde91df0160b2558af59989f65e96617e7570451": {
     "en": "",
@@ -342,6 +363,13 @@
     "zh-CN": "审查代码改动，找出可以修复的问题",
     "zh-TW": "審查代碼改動，找出可以修復的問題"
   },
+  "325df37559f50c1abd0982220b62ebc716cd454308e7c388bcb10cc3d7b8f9c6": {
+    "en": "",
+    "ja": "Windowsアプリを操作",
+    "name": "plugin:computer-use",
+    "zh-CN": "操作 Windows 应用",
+    "zh-TW": "操作 Windows 應用"
+  },
   "32a892992ff8708480467457532e6819bf547bb3fcfbb76b9d7ed2760eb9c32e": {
     "en": "",
     "ja": "テンプレートで事業レビューを作成",
@@ -433,6 +461,13 @@
     "zh-CN": "开发支持视频预览与渲染的应用",
     "zh-TW": "開發支持視頻預覽與渲染的應用"
   },
+  "3fa267bc03f2cccf2f03d2101bb382a649b91f8a8365de459be7c7e397c68fa7": {
+    "en": "",
+    "ja": "ChatGPTのアニメーションペットを作成・管理",
+    "name": "plugin:work-pets",
+    "zh-CN": "创建和管理 ChatGPT 动画宠物",
+    "zh-TW": "創建和管理 ChatGPT 動畫寵物"
+  },
   "40906b9e536ba33521071042ddcfa91859a340f1837139dd2db5bebaf664d8f4": {
     "en": "",
     "ja": "危険なコマンドの確認と編集範囲の制限を併用",
@@ -481,6 +516,13 @@
     "name": "artifact-template-legal-memorandum",
     "zh-CN": "用模板制作法律备忘录",
     "zh-TW": "用模板制作法律備忘錄"
+  },
+  "46f078dd895f927c59eb51c7e90eb8fa36172a86b904f709d73c13855653335a": {
+    "en": "",
+    "ja": "アプリ内ブラウザーを操作",
+    "name": "plugin:browser",
+    "zh-CN": "操作应用内浏览器",
+    "zh-TW": "操作應用內瀏覽器"
   },
   "46fe6c1adafa5597d89d1007f79639bd10da31407a1a69a00677c480327ceb4c": {
     "en": "Switch the language of skill menu descriptions",
@@ -537,6 +579,13 @@
     "name": "remotion-license",
     "zh-CN": "查询 Remotion 的授权条款与购买信息",
     "zh-TW": "查詢 Remotion 的授權條款與購買信息"
+  },
+  "4d6c7b7d2c878d9cc1ab01a1c432cb53c043afec6d5faa7a89036187dd1fda10": {
+    "en": "",
+    "ja": "文書・表計算・プレゼンテーション用の標準テンプレート",
+    "name": "plugin:openai-templates",
+    "zh-CN": "为文档、电子表格和演示文稿提供默认模板",
+    "zh-TW": "為文檔、電子表格和演示文稿提供默認模板"
   },
   "4d9df0bd191a67f6902d73e64f00ea1c225d5dc9007efd4c290b3f8ebd9072cd": {
     "en": "",
@@ -818,6 +867,20 @@
     "zh-CN": "通过提问梳理产品想法，确定用户、需求和验证方法",
     "zh-TW": "通過提問梳理產品想法，確定用戶、需求和驗證方法"
   },
+  "7e90e5d39a110bc73ea963b0de6b9d8eeeb32e93f2ffb7579feb1793b367c60e": {
+    "en": "",
+    "ja": "参考資料から再利用できるテンプレートを作成・更新",
+    "name": "plugin:template-creator",
+    "zh-CN": "根据参考资料创建或更新可复用模板",
+    "zh-TW": "根據參考資料創建或更新可復用模板"
+  },
+  "7ebee355150bbcc47dad664bed5886a5cd6004c8a839970194ec6171b4abf796": {
+    "en": "",
+    "ja": "ChatGPTからChromeを操作",
+    "name": "plugin:chrome",
+    "zh-CN": "通过 ChatGPT 操作 Chrome",
+    "zh-TW": "通過 ChatGPT 操作 Chrome"
+  },
   "800aef54d34abac2aaff202fe04a702cf05dee8fd4cb2cea405e0090da19e016": {
     "en": "Manage Feishu wiki spaces, members and pages",
     "ja": "飛書のWiki・メンバー・ページ階層を管理",
@@ -894,6 +957,20 @@
     "name": "canary",
     "zh-CN": "上线后监测页面故障、控制台错误和性能变化",
     "zh-TW": "上線后監測頁面故障、控制臺錯誤和性能變化"
+  },
+  "86c8a201d1b6c0a246e75f879362257a2ae8aab6ca82567f9a4a730b79808dac": {
+    "en": "",
+    "ja": "PDFを閲覧・作成・検証",
+    "name": "plugin:pdf",
+    "zh-CN": "阅读、创建并核验 PDF",
+    "zh-TW": "閱讀、創建并核驗 PDF"
+  },
+  "875228130cb7b6ef083665bdf9e735510bdcb024c28de0132529228828b11b0e": {
+    "en": "",
+    "ja": "クリエイティブ素材をデザイン・合成・編集",
+    "name": "plugin:app-69312da8e4dc81919370cb86fd172b6c",
+    "zh-CN": "设计、组合和编辑创意素材",
+    "zh-TW": "設計、組合和編輯創意素材"
   },
   "8adbfa499a9d19b3843bc5c87c888481a3e92902e57a2e43ad4fc8ee1fa917c5": {
     "en": "",
@@ -1021,12 +1098,26 @@
     "zh-CN": "生成并渲染程序化鱼群动画",
     "zh-TW": "生成并渲染程序化魚群動畫"
   },
+  "9f2154ed77e8064b0011afa3d9b0366c6c65d5bbb7ac47a95a4dced0c2eb5a2a": {
+    "en": "",
+    "ja": "プラグインを検索・管理",
+    "name": "plugin:plugin-management",
+    "zh-CN": "查找和管理插件",
+    "zh-TW": "查找和管理插件"
+  },
   "a18f56a475a1f035585818816557a526cbfd2df6b90bed12d0841467a3fed28a": {
     "en": "",
     "ja": "テンプレートでライトテーマの資料を作成",
     "name": "artifact-template-simple-light-mode",
     "zh-CN": "用模板制作简约浅色演示",
     "zh-TW": "用模板制作簡約淺色演示"
+  },
+  "a2217c82aeea25f763f23b9803a34d95e196c720fdfbe34f7948a501d97ee299": {
+    "en": "",
+    "ja": "ページとスペースを作成・編集",
+    "name": "plugin:pages",
+    "zh-CN": "创建和编辑页面与空间",
+    "zh-TW": "創建和編輯頁面與空間"
   },
   "a24f5b3d113f83fd40f70429c4c1a6d8a966edbc9e04fc6620445782058dca42": {
     "en": "",
@@ -1070,6 +1161,13 @@
     "zh-CN": "将笔记和资料整理成可跟踪的 Notion 数据库",
     "zh-TW": "將筆記和資料整理成可跟蹤的 Notion 數據庫"
   },
+  "a7b615d41820343902ed4ef409717f129823e3f25af6cc2f4cec235046c221d1": {
+    "en": "",
+    "ja": "ChromeでWebページを開いて操作",
+    "name": "control-chrome",
+    "zh-CN": "使用本机 Chrome 浏览和操作网页",
+    "zh-TW": "使用本機 Chrome 瀏覽和操作網頁"
+  },
   "a9f4bea6d3b67ed0a1de37f8d90e88629a85eef7be3c65af0e4cefe3beef5b70": {
     "en": "",
     "ja": "音に反応する3Dクラドニ粒子アニメーションを描画",
@@ -1097,6 +1195,13 @@
     "name": "lark-base",
     "zh-CN": "创建和管理飞书多维表格、记录与视图",
     "zh-TW": "創建和管理飛書多維表格、記錄與視圖"
+  },
+  "ae4be1d0d5ed03f7a88200c228c1e0f89ebf1bc67d9bdb3cf3a27342525ecc3f": {
+    "en": "",
+    "ja": "プレゼンテーションを作成・編集",
+    "name": "plugin:presentations",
+    "zh-CN": "创建和编辑演示文稿",
+    "zh-TW": "創建和編輯演示文稿"
   },
   "ae56fb733918ac3124582ee308521c6da4b786d377ee7c28b0b791128416e8b5": {
     "en": "Summarize your schedule and pending tasks",
@@ -1245,6 +1350,13 @@
     "zh-CN": "生成并渲染二维微信风格动画",
     "zh-TW": "生成并渲染二維微信風格動畫"
   },
+  "c901768d5e65561b4766741813ec0392054ea55b5a69f6803015cc0931931835": {
+    "en": "",
+    "ja": "製品の企画と開発を管理",
+    "name": "plugin:linear",
+    "zh-CN": "规划并开发产品",
+    "zh-TW": "規劃并開發產品"
+  },
   "c92e528cef866266550f842ada4e26b1d558d22c1d28374faec5d905bc546423": {
     "en": "",
     "ja": "画像を織り込んだカーテンの動きをシミュレート",
@@ -1301,6 +1413,13 @@
     "zh-CN": "更新 iOS 调试桥的访问器和 Swift 模板",
     "zh-TW": "更新 iOS 調試橋的訪問器和 Swift 模板"
   },
+  "cfc00e7637c16f88f63ae39e71ca3b0e59b9e1a94f6250196113854610e6c308": {
+    "en": "",
+    "ja": "文書・タスク・データベースを作成",
+    "name": "plugin:notion",
+    "zh-CN": "创建文档、任务和数据库",
+    "zh-TW": "創建文檔、任務和數據庫"
+  },
   "d1d4844efee567165096ebae428053e7e38a0fa8e0b81268f5e485a8e24f8599": {
     "en": "",
     "ja": "プロジェクト文書・ルール・完了時の整理を実施",
@@ -1329,6 +1448,13 @@
     "zh-CN": "消除音频或视频里的背景噪声和回声",
     "zh-TW": "消除音頻或視頻里的背景噪聲和回聲"
   },
+  "d7027fb285755d009b5bf2a7d5e1285db34ec454268d6218245a32f05aa602ea": {
+    "en": "",
+    "ja": "製品のアイデアを検討して試作",
+    "name": "plugin:product-design",
+    "zh-CN": "探索产品设计方案并制作原型",
+    "zh-TW": "探索產品設計方案并制作原型"
+  },
   "d7bafdbfd9e259c6fafe757116ee008a64e154bb7802d53bf3d86831047abe7e": {
     "en": "",
     "ja": "ロゴやデザインを使った商品モックアップを作成",
@@ -1349,6 +1475,13 @@
     "name": "modernize",
     "zh-CN": "将长期搁置的 PR 对齐最新基线并复核差异",
     "zh-TW": "將長期擱置的 PR 對齊最新基線并復核差異"
+  },
+  "dc4f3a3bd11cbe2264e72d182db44bc7b7bf5254b6d610d3e3af768a0957205e": {
+    "en": "",
+    "ja": "対話型の図を作成",
+    "name": "plugin:visualize",
+    "zh-CN": "制作交互式图示",
+    "zh-TW": "制作交互式圖示"
   },
   "dcaaa5105bf3f187a93da58d21d26d3aae21cf67704ac5756efd7ba4008b45ef": {
     "en": "",
@@ -1413,12 +1546,26 @@
     "zh-CN": "验收功能并报告缺陷、复现步骤和证据",
     "zh-TW": "驗收功能并報告缺陷、復現步驟和證據"
   },
+  "e4e94557958448266be3af325b73b388064a3dab4570fc6266b06165fd77da28": {
+    "en": "",
+    "ja": "ソフトウェアの構造と仕組みを解析",
+    "name": "plugin:rea",
+    "zh-CN": "分析软件结构与工作原理",
+    "zh-TW": "分析軟件結構與工作原理"
+  },
   "e84d8fc349e23d8792700911304b1dd95385cb3d2d6151a7ab2a98abd88ddefe": {
     "en": "",
     "ja": "現在のリポジトリに合わせてGBrainの知識を更新",
     "name": "sync-gbrain",
     "zh-CN": "根据当前仓库刷新 GBrain 搜索索引和知识",
     "zh-TW": "根據當前倉庫刷新 GBrain 搜索索引和知識"
+  },
+  "e970053c6e83f104922a4cb48354ce86e717421f1d5bd6f8e710f48b4200b358": {
+    "en": "",
+    "ja": "スプレッドシートを作成・編集",
+    "name": "plugin:spreadsheets",
+    "zh-CN": "创建和编辑电子表格",
+    "zh-TW": "創建和編輯電子表格"
   },
   "e993e5d975444c9440168bc14f205291e4e32e8ab83ab250fbe23fd755a820a9": {
     "en": "Configure Feishu CLI authentication, identity and scopes",
@@ -1448,12 +1595,26 @@
     "zh-CN": "把对话和资料整理为可复用的知识文档",
     "zh-TW": "把對話和資料整理為可復用的知識文檔"
   },
+  "edad32922b5fac3fb534cf258ab74b8caa0c093f949d181561ed664a60c8f2c8": {
+    "en": "",
+    "ja": "アプリ内ブラウザーでページを操作・確認",
+    "name": "control-in-app-browser",
+    "zh-CN": "操作应用内浏览器，浏览和检查网页",
+    "zh-TW": "操作應用內瀏覽器，瀏覽和檢查網頁"
+  },
   "ee48b5ce25bc5048e506e231d09803987f0b12a806d780a4912f11ccde9534a7": {
     "en": "",
     "ja": "動画の見どころを短いハイライトに編集",
     "name": "adobe-edit-quick-cut",
     "zh-CN": "从原视频剪出节奏紧凑的精彩片段",
     "zh-TW": "從原視頻剪出節奏緊湊的精彩片段"
+  },
+  "ee4c0985c6193269c297c7515e3fd813b986b8ec8c0828e0cb8fa25ac1f2e18e": {
+    "en": "",
+    "ja": "Webサイトを構築・公開",
+    "name": "plugin:sites",
+    "zh-CN": "构建并部署网站",
+    "zh-TW": "構建并部署網站"
   },
   "ee4febcab7ae828dd578253b3bf118685430f61327e544172c799b47f878d592": {
     "en": "",

@@ -25,19 +25,36 @@ STATE = Path(os.environ.get("SKILL_MENU_LANGUAGE_STATE") or
                    (Path.home() / ".local/state")) / "skill-menu-language"))
 
 
-def skill_files(host="codex", extra=()):
+def codex_packages():
+    """Materialized packages plus installed entries in managed local marketplaces."""
+    cache = CODEX / "plugins/cache"
+    packages = set()
+    for package in cache.glob("*/*"):
+        versions = [p for p in package.iterdir() if p.is_dir() and
+                    re.fullmatch(r"\d+(?:\.\d+)*", p.name)] if package.is_dir() else []
+        if versions:
+            packages.add(max(versions, key=lambda p: tuple(map(int, p.name.split(".")))).resolve())
+        if (package / "local").is_dir():
+            packages.add((package / "local").resolve())
+    runtime = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "codex-runtimes"
+    markets = list((CODEX / ".tmp/bundled-marketplaces").glob("*"))
+    markets.extend(runtime.glob("*/plugins/*"))
+    for market in markets:
+        for plugin in (market / "plugins").glob("*"):
+            root = plugin.resolve()
+            if root.is_relative_to(market.resolve()) and (cache / market.name / plugin.name).is_dir():
+                packages.add(root)
+    return sorted(packages)
+
+
+def skill_files(host="codex", extra=(), packages=None):
     if extra:
         return sorted({p.resolve() for root in extra for p in root.rglob("SKILL.md")})
     if host == "grok":
         return sorted((Path.home() / ".grok/skills").rglob("SKILL.md"))
     skills = CODEX / "skills"
     roots = [skills, skills / ".system", Path.home() / ".agents/skills"]
-    cache = CODEX / "plugins/cache"
-    for package in cache.glob("*/*"):
-        versions = [p for p in package.iterdir() if (p / "skills").is_dir() and
-                    re.fullmatch(r"\d+(?:\.\d+)*", p.name)] if package.is_dir() else []
-        if versions:
-            roots.append(max(versions, key=lambda p: tuple(map(int, p.name.split(".")))) / "skills")
+    roots.extend(p / "skills" for p in (codex_packages() if packages is None else packages))
     files = {p.resolve() for root in roots for p in root.glob("*/SKILL.md")}
     # gstack on Windows also registers a small number of nested copies.
     files.update(p.resolve() for p in (skills / "gstack").glob("*/SKILL.md"))
@@ -149,6 +166,34 @@ def display_adapter(host, original, fallback):
             lambda text: head + replace_description(meta, text, group, label) + tail)
 
 
+def plugin_display(path, original):
+    """Read only an explicit JSON UI field. Never fall back to routing descriptions."""
+    text = original.decode("utf-8-sig")
+    manifest = json.loads(text)
+    keys = ["interface", "shortDescription"]
+    if path.parent.name != ".codex-plugin":
+        keys = ["extensions", "com.openai"] + keys
+    obj = manifest
+    for key in keys[:-1]:
+        obj = obj.get(key) if isinstance(obj, dict) else None
+    if not isinstance(obj, dict) or not isinstance(obj.get(keys[-1]), str) or not obj[keys[-1]]:
+        return None
+    def replace(value):
+        node = yaml.compose(text)
+        for key in keys:
+            node = scalar_node(node, key)
+        updated = text[:node.start_mark.index] + json.dumps(value, ensure_ascii=False) + text[node.end_mark.index:]
+        expected = json.loads(text)
+        target = expected
+        for key in keys[:-1]:
+            target = target[key]
+        target[keys[-1]] = value
+        if json.loads(updated) != expected:
+            raise ValueError("Plugin manifest verification failed")
+        return updated.encode("utf-8-sig" if original.startswith(b"\xef\xbb\xbf") else "utf-8")
+    return "plugin:" + manifest["name"], obj[keys[-1]], replace
+
+
 def read_file(path):
     return path.read_bytes() if path.is_file() else None
 
@@ -231,11 +276,18 @@ def switch(host, setting=None, roots=(), pending=None, import_file=None):
         if not re.fullmatch(r"[a-zA-Z]{1,12}(?:-[a-zA-Z0-9]{1,12})*", lang):
             raise ValueError("Invalid language tag")
         restore = lang == "original"
+        packages = codex_packages() if host == "codex" and not roots else []
         index = {s.parent / "agents/openai.yaml" if host == "codex" else s: s
-                 for s in skill_files(host, roots)}
+                 for s in skill_files(host, roots, packages)}
+        if host == "codex":
+            for directory in list(roots) or packages:
+                for rel in (".codex-plugin/plugin.json", "plugin.json"):
+                    manifest = directory / rel
+                    if manifest.is_file():
+                        index[manifest] = manifest
         if restore:
             entries = db.execute("SELECT path FROM backups WHERE host=?", (host,))
-            index = {Path(p): (Path(p).parent.parent / "SKILL.md" if host == "codex" else Path(p))
+            index = {Path(p): (Path(p).parent.parent / "SKILL.md" if host == "codex" and Path(p).name != "plugin.json" else Path(p))
                      for (p,) in entries if not roots or any(Path(p).is_relative_to(r) for r in roots)}
         missing, errors = {}, []
         changed = matched = 0
@@ -252,8 +304,14 @@ def switch(host, setting=None, roots=(), pending=None, import_file=None):
                 if restore:
                     desired = original
                 else:
-                    name, fallback = metadata(skill)
-                    source, replace = display_adapter(host, original, fallback)
+                    if host == "codex" and path.name == "plugin.json":
+                        entry = plugin_display(path, original)
+                        if not entry:
+                            continue
+                        name, source, replace = entry
+                    else:
+                        name, fallback = metadata(skill)
+                        source, replace = display_adapter(host, original, fallback)
                     key = phrase_id(name, source)
                     custom = db.execute("SELECT text FROM words WHERE id=? AND lang=?", (key, lang)).fetchone()
                     value = custom[0] if custom else catalog.get(key, {}).get(lang)
