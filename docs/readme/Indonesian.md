@@ -2,17 +2,9 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
-![Deskripsi 3D Chladni Render di menu Codex dalam bahasa Inggris di atas dan bahasa Mandarin dengan aksara sederhana di bawah](../images/skill-menu-before-after.png)
-
 <a id="menu-comparisons"></a>
 
-## Contoh perbandingan deskripsi
-
-![Deskripsi plugin dalam bahasa Inggris dan Mandarin beraksara sederhana](../images/plugin-descriptions-en-zh.png)
-
-![Deskripsi keterampilan Word dan PDF dalam bahasa Inggris dan Spanyol](../images/skill-descriptions-en-es.png)
-
-![Pembuatan dan pemasangan keterampilan dalam bahasa Prancis dan Arab](../images/skill-descriptions-fr-ar.png)
+![Deskripsi 3D Chladni Render di menu Codex dalam bahasa Inggris di atas dan bahasa Mandarin dengan aksara sederhana di bawah](../images/skill-menu-before-after.png)
 
 ## Instalasi
 
@@ -39,3 +31,7 @@ Di Codex, ketik `$`, pilih `skill-menu-language`, lalu minta “Tampilkan dalam 
 Hanya bahasa yang dipilih yang disiapkan. Saat pertama kali digunakan, agen menerjemahkan deskripsi lokal yang belum tersedia dan menyimpannya untuk penggunaan berikutnya. Jika terminal menampilkan `translations_required`, berkas yang ditunjuk oleh `request_file` masih perlu diterjemahkan dan diimpor. Membuka menu berikutnya tidak menjalankan layanan terjemahan atau proses latar belakang.
 
 Sebagian deskripsi dari katalog jarak jauh dapat tetap memakai bahasa penerbit. Versi ini tidak mengubah deskripsi menu Claude Code.
+
+Di menu `$` yang sama, deskripsi 3D Chladni Render tampil dalam bahasa Mandarin. Deskripsi Batch edit photos dari aplikasi masih dalam bahasa Inggris.
+
+![Di menu $ yang sama, deskripsi 3D Chladni Render tampil dalam bahasa Mandarin. Deskripsi Batch edit photos dari aplikasi masih dalam bahasa Inggris.](../images/codex-local-and-app-skills.png)

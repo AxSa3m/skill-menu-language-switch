@@ -2,17 +2,9 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
-![Codex মেনুতে 3D Chladni Render-এর বিবরণ প্রথমে ইংরেজিতে, পরে সরলীকৃত চীনা ভাষায়](../images/skill-menu-before-after.png)
-
 <a id="menu-comparisons"></a>
 
-## মেনুর বিবরণের আরও উদাহরণ
-
-![ইংরেজি ও সরলীকৃত চীনা লিপিতে প্লাগইনের বিবরণ](../images/plugin-descriptions-en-zh.png)
-
-![ইংরেজি ও স্প্যানিশে Word ও PDF স্কিলের বিবরণ](../images/skill-descriptions-en-es.png)
-
-![ফরাসি ও আরবিতে স্কিল তৈরি ও ইনস্টল করার বিবরণ](../images/skill-descriptions-fr-ar.png)
+![Codex মেনুতে 3D Chladni Render-এর বিবরণ প্রথমে ইংরেজিতে, পরে সরলীকৃত চীনা ভাষায়](../images/skill-menu-before-after.png)
 
 ## ইনস্টলেশন
 
@@ -39,3 +31,7 @@ Codex-এ `$` লিখে `skill-menu-language` বেছে নিন। ত�
 শুধু নির্বাচিত ভাষার অনুবাদ প্রস্তুত হয়। প্রথমবার এজেন্ট স্থানীয় বিবরণগুলোর অনুপস্থিত অনুবাদ তৈরি করে সংরক্ষণ করে। টার্মিনালে `translations_required` দেখালে `request_file`-এ উল্লেখ করা ফাইলটি অনুবাদ করে আমদানি করতে হবে। পরে মেনু খুলতে কোনো অনুবাদ পরিষেবা বা ব্যাকগ্রাউন্ড প্রক্রিয়া লাগে না।
 
 দূরবর্তী ক্যাটালগের কিছু বিবরণ প্রকাশকের ভাষাতেই দেখা যেতে পারে। এই সংস্করণ Claude Code-এর মেনুর বিবরণ বদলায় না।
+
+একই `$` মেনুতে 3D Chladni Render-এর বিবরণ চীনা ভাষায় দেখা যাচ্ছে। অ্যাপ থেকে আসা Batch edit photos-এর বিবরণ এখনও ইংরেজিতে।
+
+![একই $ মেনুতে 3D Chladni Render-এর বিবরণ চীনা ভাষায় দেখা যাচ্ছে। অ্যাপ থেকে আসা Batch edit photos-এর বিবরণ এখনও ইংরেজিতে।](../images/codex-local-and-app-skills.png)

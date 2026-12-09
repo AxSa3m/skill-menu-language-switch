@@ -2,17 +2,9 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
-![La même compétence 3D Chladni Render dans Codex, avec sa description en anglais puis en chinois simplifié](../images/skill-menu-before-after.png)
-
 <a id="menu-comparisons"></a>
 
-## Autres exemples de descriptions
-
-![Descriptions des plugins en anglais et en chinois simplifié](../images/plugin-descriptions-en-zh.png)
-
-![Descriptions des compétences Word et PDF en anglais et en espagnol](../images/skill-descriptions-en-es.png)
-
-![Création et installation de compétences en français et en arabe](../images/skill-descriptions-fr-ar.png)
+![La même compétence 3D Chladni Render dans Codex, avec sa description en anglais puis en chinois simplifié](../images/skill-menu-before-after.png)
 
 ## Installation
 
@@ -39,3 +31,7 @@ Dans Codex, tapez `$`, choisissez `skill-menu-language`, puis demandez « Passer
 Seule la langue choisie est préparée. À la première utilisation, l’agent traduit les descriptions locales manquantes et conserve les traductions. Si le terminal affiche `translations_required`, il reste à traduire et à importer le fichier indiqué par `request_file`. Ouvrir le menu ne lance ensuite aucun service de traduction ni processus en arrière-plan.
 
 Les descriptions issues d’un catalogue distant peuvent rester dans la langue de l’éditeur. Cette version ne modifie pas les descriptions du menu de Claude Code.
+
+Dans le même menu `$`, la description de 3D Chladni Render apparaît en chinois. Celle de Batch edit photos, fournie par une application, reste en anglais.
+
+![Dans le même menu $, la description de 3D Chladni Render apparaît en chinois. Celle de Batch edit photos, fournie par une application, reste en anglais.](../images/codex-local-and-app-skills.png)

@@ -2,17 +2,9 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
-![Codex मेनू में 3D Chladni Render का विवरण ऊपर अंग्रेज़ी में और नीचे सरलीकृत चीनी में](../images/skill-menu-before-after.png)
-
 <a id="menu-comparisons"></a>
 
-## मेनू विवरणों की और तुलनाएँ
-
-![अंग्रेज़ी और सरलीकृत चीनी में प्लगइन विवरण](../images/plugin-descriptions-en-zh.png)
-
-![अंग्रेज़ी और स्पेनिश में Word और PDF कौशलों के विवरण](../images/skill-descriptions-en-es.png)
-
-![फ़्रेंच और अरबी में कौशल बनाने और इंस्टॉल करने के विवरण](../images/skill-descriptions-fr-ar.png)
+![Codex मेनू में 3D Chladni Render का विवरण ऊपर अंग्रेज़ी में और नीचे सरलीकृत चीनी में](../images/skill-menu-before-after.png)
 
 ## स्थापना
 
@@ -39,3 +31,7 @@ Codex में `$` लिखें और `skill-menu-language` चुनें
 केवल चुनी हुई भाषा तैयार होती है। पहली बार एजेंट स्थानीय विवरणों के छूटे हुए अनुवाद बनाकर सहेजता है। टर्मिनल में `translations_required` आए तो `request_file` में दी गई फ़ाइल का अनुवाद करके उसे आयात करना बाकी है। बाद में मेनू खोलने पर अनुवाद सेवा या पृष्ठभूमि प्रक्रिया की ज़रूरत नहीं होती।
 
 दूरस्थ सूची से आने वाले कुछ विवरण प्रकाशक की भाषा में रह सकते हैं। इस संस्करण में Claude Code के मेनू के लिए अलग प्रदर्शन फ़ील्ड का समर्थन नहीं है।
+
+इसी `$` मेनू में 3D Chladni Render का विवरण चीनी में है। ऐप से आए Batch edit photos का विवरण अब भी अंग्रेज़ी में है।
+
+![इसी $ मेनू में 3D Chladni Render का विवरण चीनी में है। ऐप से आए Batch edit photos का विवरण अब भी अंग्रेज़ी में है।](../images/codex-local-and-app-skills.png)

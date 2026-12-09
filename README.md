@@ -4,17 +4,9 @@
 
 让 AI Agent **原有技能菜单里的介绍文字**显示为你熟悉的语言。安装后仍在 Codex 输入 `$`，在支持的 Grok Build 中输入 `/`。命令、技能名、快捷键和技能正文保持原样。
 
-![Codex 的同一个 3D Chladni Render 技能，上方显示英文介绍，下方显示简体中文介绍。](docs/images/skill-menu-before-after.png)
-
 <a id="menu-comparisons"></a>
 
-## 更多菜单介绍对比
-
-![插件介绍：英文和简体中文](docs/images/plugin-descriptions-en-zh.png)
-
-![Word 和 PDF 技能介绍：英文和西班牙语](docs/images/skill-descriptions-en-es.png)
-
-![技能创建与安装介绍：法语和阿拉伯语](docs/images/skill-descriptions-fr-ar.png)
+![Codex 的同一个 3D Chladni Render 技能，上方显示英文介绍，下方显示简体中文介绍。](docs/images/skill-menu-before-after.png)
 
 ### 让 Agent 安装
 
@@ -63,6 +55,10 @@ Codex 默认扫描个人技能、共享技能和本机插件缓存中每个包�
 ### 为什么同一个菜单仍可能出现英文？
 
 桌面客户端既可以从本地目录读取介绍，也可以直接显示远程发布记录中的介绍。后者的技能项可能没有本地文件路径。同一个 Adobe 技能的安装副本中可以是中文，而 `$` 里的灰字仍来自远程英文记录。`@` 中的 Sites 等远程插件也可能如此。输出中的 `matched`、`missing` 仅统计扫描到的本地元数据，不衡量屏幕上的翻译覆盖率。重启可以刷新本地文案，服务端记录仍由发布方提供。工具不会拦截网络请求或改写客户端程序来替换这些字符串。
+
+同一个 `$` 菜单里，3D Chladni Render 的介绍已切换为中文，来自 App 的 Batch edit photos 仍显示英文。
+
+![同一个 $ 菜单里，3D Chladni Render 的介绍已切换为中文，来自 App 的 Batch edit photos 仍显示英文。](docs/images/codex-local-and-app-skills.png)
 
 [Codex 技能文档](https://developers.openai.com/codex/skills/) · [Grok 技能格式](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/08-skills.md) · [Grok 斜杠菜单实现](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-shell/src/session/slash_commands.rs) · [Claude Code 技能格式](https://code.claude.com/docs/en/skills)
 

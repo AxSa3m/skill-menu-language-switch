@@ -2,17 +2,9 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
-![وصف مهارة 3D Chladni Render في قائمة Codex بالإنجليزية ثم بالصينية المبسطة](../images/skill-menu-before-after.png)
-
 <a id="menu-comparisons"></a>
 
-## مقارنات أخرى لأوصاف القائمة
-
-![أوصاف الإضافات بالإنجليزية والصينية المبسطة](../images/plugin-descriptions-en-zh.png)
-
-![أوصاف مهارات Word وPDF بالإنجليزية والإسبانية](../images/skill-descriptions-en-es.png)
-
-![إنشاء المهارات وتثبيتها بالفرنسية والعربية](../images/skill-descriptions-fr-ar.png)
+![وصف مهارة 3D Chladni Render في قائمة Codex بالإنجليزية ثم بالصينية المبسطة](../images/skill-menu-before-after.png)
 
 ## التثبيت
 
@@ -39,3 +31,7 @@ python skill_language.py --host codex --language "العربية" --import-trans
 تُجهَّز اللغة المختارة عند الحاجة. في المرة الأولى يترجم الوكيل الأوصاف المحلية التي لا تتوفر لها ترجمة ويحفظها للاستخدام اللاحق. إذا ظهر `translations_required` في الطرفية، فالملف المشار إليه في `request_file` يحتاج إلى الترجمة ثم الاستيراد. بعد ذلك لا يتطلب فتح القائمة خدمة ترجمة أو عملية تعمل في الخلفية.
 
 قد تبقى أوصاف الكتالوجات البعيدة بلغة الناشر. لا يغيّر هذا الإصدار أوصاف قائمة Claude Code.
+
+في قائمة `$` نفسها يظهر وصف 3D Chladni Render بالصينية، بينما يظل وصف Batch edit photos الذي يوفره التطبيق بالإنجليزية.
+
+![في قائمة $ نفسها يظهر وصف 3D Chladni Render بالصينية، بينما يظل وصف Batch edit photos الذي يوفره التطبيق بالإنجليزية.](../images/codex-local-and-app-skills.png)

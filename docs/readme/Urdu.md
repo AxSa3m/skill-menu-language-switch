@@ -2,17 +2,9 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
-![Codex مینو میں 3D Chladni Render کی تفصیل اوپر انگریزی میں اور نیچے آسان چینی رسم الخط میں](../images/skill-menu-before-after.png)
-
 <a id="menu-comparisons"></a>
 
-## مینو کی تفصیلات کا موازنہ
-
-![پلگ ان کی تفصیلات انگریزی اور آسان چینی رسم الخط میں](../images/plugin-descriptions-en-zh.png)
-
-![Word اور PDF کی مہارتوں کی تفصیلات انگریزی اور ہسپانوی میں](../images/skill-descriptions-en-es.png)
-
-![مہارتیں بنانے اور نصب کرنے کی تفصیلات فرانسیسی اور عربی میں](../images/skill-descriptions-fr-ar.png)
+![Codex مینو میں 3D Chladni Render کی تفصیل اوپر انگریزی میں اور نیچے آسان چینی رسم الخط میں](../images/skill-menu-before-after.png)
 
 ## تنصیب
 
@@ -39,3 +31,7 @@ Codex میں `$` لکھیں اور `skill-menu-language` منتخب کریں۔ �
 صرف منتخب زبان کی تیاری ہوتی ہے۔ پہلی بار ایجنٹ ان مقامی تفصیلات کا ترجمہ کرتا ہے جن کا ترجمہ دستیاب نہیں، اور انہیں محفوظ کر لیتا ہے۔ اگر ٹرمینل میں `translations_required` آئے تو `request_file` میں بتائی گئی فائل کا ترجمہ کر کے اسے درآمد کرنا ہوگا۔ اس کے بعد مینو کھولنے کے لیے کسی ترجمے کی سروس یا پس منظر میں چلنے والے پروگرام کی ضرورت نہیں ہوتی۔
 
 آن لائن کیٹلاگ سے آنے والی کچھ تفصیلات ناشر کی زبان میں رہ سکتی ہیں۔ یہ ورژن Claude Code کے مینو کی تفصیلات تبدیل نہیں کرتا۔
+
+اسی `$` مینو میں 3D Chladni Render کی تفصیل چینی میں ہے جبکہ ایپ سے آنے والے Batch edit photos کی تفصیل اب بھی انگریزی میں ہے۔
+
+![اسی $ مینو میں 3D Chladni Render کی تفصیل چینی میں ہے جبکہ ایپ سے آنے والے Batch edit photos کی تفصیل اب بھی انگریزی میں ہے۔](../images/codex-local-and-app-skills.png)
