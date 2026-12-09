@@ -4,7 +4,15 @@
 
 ![La misma habilidad 3D Chladni Render en el menú de Codex, con la descripción en inglés arriba y en chino simplificado abajo](../images/skill-menu-before-after.png)
 
-[Ver tres comparaciones más](#menu-comparisons)
+<a id="menu-comparisons"></a>
+
+## Más ejemplos de descripciones
+
+![Descripciones de plugins en inglés y chino simplificado](../images/plugin-descriptions-en-zh.png)
+
+![Habilidades de Word y PDF en inglés y español](../images/skill-descriptions-en-es.png)
+
+![Creación e instalación de habilidades en francés y árabe](../images/skill-descriptions-fr-ar.png)
 
 ## Instalación
 
@@ -31,13 +39,3 @@ Escribe `$` en Codex, elige `skill-menu-language` y pide «Cambiar a español»,
 Solo se prepara el idioma elegido. La primera vez, el agente traduce los textos locales que faltan y guarda las traducciones. Si ejecutas el instalador desde el terminal y aparece `translations_required`, queda por traducir e importar el archivo indicado en `request_file`. Abrir el menú después no requiere un servicio de traducción ni un proceso en segundo plano.
 
 Algunas descripciones de catálogos remotos conservan el idioma del editor. Esta versión no cambia el texto del menú de Claude Code.
-
-<a id="menu-comparisons"></a>
-
-## Más ejemplos de descripciones
-
-![Descripciones de plugins en inglés y chino simplificado](../images/plugin-descriptions-en-zh.png)
-
-![Habilidades de Word y PDF en inglés y español](../images/skill-descriptions-en-es.png)
-
-![Creación e instalación de habilidades en francés y árabe](../images/skill-descriptions-fr-ar.png)

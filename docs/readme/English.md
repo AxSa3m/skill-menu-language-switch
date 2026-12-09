@@ -4,7 +4,15 @@
 
 ![The same 3D Chladni Render skill in the Codex menu, with its description in English above and Simplified Chinese below](../images/skill-menu-before-after.png)
 
-[See three more comparisons](#menu-comparisons)
+<a id="menu-comparisons"></a>
+
+## More menu description comparisons
+
+![Plugin descriptions in English and Simplified Chinese](../images/plugin-descriptions-en-zh.png)
+
+![Word and PDF skill descriptions in English and Spanish](../images/skill-descriptions-en-es.png)
+
+![Skill creation and installation in French and Arabic](../images/skill-descriptions-fr-ar.png)
 
 ## Install
 
@@ -31,13 +39,3 @@ Open `$` in Codex, choose `skill-menu-language`, then say “Switch to English�
 Only the selected language is prepared. If a translation is missing, the agent translates the local descriptions on first use and caches them. From a plain terminal, a `translations_required` result means the file in `request_file` still needs translating and importing. Reopening the menu uses no translation service or background process.
 
 Remote catalog descriptions (such as some Adobe skills) can stay in the publisher’s language. Claude Code’s menu has no display-only adapter in this release.
-
-<a id="menu-comparisons"></a>
-
-## More menu description comparisons
-
-![Plugin descriptions in English and Simplified Chinese](../images/plugin-descriptions-en-zh.png)
-
-![Word and PDF skill descriptions in English and Spanish](../images/skill-descriptions-en-es.png)
-
-![Skill creation and installation in French and Arabic](../images/skill-descriptions-fr-ar.png)

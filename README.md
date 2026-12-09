@@ -6,7 +6,15 @@
 
 ![Codex 的同一个 3D Chladni Render 技能，上方显示英文介绍，下方显示简体中文介绍。](docs/images/skill-menu-before-after.png)
 
-[查看另外三组对比](#menu-comparisons)
+<a id="menu-comparisons"></a>
+
+## 更多菜单介绍对比
+
+![插件介绍：英文和简体中文](docs/images/plugin-descriptions-en-zh.png)
+
+![Word 和 PDF 技能介绍：英文和西班牙语](docs/images/skill-descriptions-en-es.png)
+
+![技能创建与安装介绍：法语和阿拉伯语](docs/images/skill-descriptions-fr-ar.png)
 
 ### 让 Agent 安装
 
@@ -84,15 +92,5 @@ python -m unittest discover -s tests -v
 ```
 
 测试覆盖切换、幂等刷新、保留文件其它字段、逐字节恢复、外部修改保护、宿主适配和导入新语言。提交适配器时请附上宿主读取该字段的依据，以及确认技能标识和执行正文不变的测试。
-
-<a id="menu-comparisons"></a>
-
-## 更多菜单介绍对比
-
-![插件介绍：英文和简体中文](docs/images/plugin-descriptions-en-zh.png)
-
-![Word 和 PDF 技能介绍：英文和西班牙语](docs/images/skill-descriptions-en-es.png)
-
-![技能创建与安装介绍：法语和阿拉伯语](docs/images/skill-descriptions-fr-ar.png)
 
 [MIT License](LICENSE)
