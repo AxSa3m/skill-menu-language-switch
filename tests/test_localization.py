@@ -1,4 +1,7 @@
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,13 +25,14 @@ class NativeMenuTest(unittest.TestCase):
             p = patch.object(menu, attr, val)
             p.start()
             self.addCleanup(p.stop)
-        self.catalog = self.root / "translations.json"
+        (self.root / "packs").mkdir()
+        self.catalog = self.root / "packs/ja.json"
         self.catalog.write_text("{}", encoding="utf8")
 
     def put(self, source):
-        self.catalog.write_text(json.dumps({
-            menu.phrase_id("demo", source): {"zh-CN": "查找项目", "ja": "項目を探す", "en": ""}
-        }), encoding="utf8")
+        for language, value in (("zh-CN", "查找项目"), ("ja", "項目を探す"), ("en", "")):
+            (self.catalog.parent / (language + ".json")).write_text(
+                json.dumps({menu.phrase_id("demo", source): value}), encoding="utf8")
 
     def apply(self, host, lang, **kwargs):
         return menu.switch(host, lang, [self.skills], **kwargs)
@@ -85,6 +89,78 @@ class NativeMenuTest(unittest.TestCase):
         self.assertEqual(self.apply("claude", "ja")["status"], "no-display-only-adapter")
         self.assertEqual(self.skill.read_bytes(), self.original)
 
+    def test_on_demand_full_names_roundtrip_and_reuse(self):
+        # The previous selection must remain usable while the agent prepares new text.
+        self.put("Find things")
+        self.apply("codex", "简体中文")
+        for name, translation in (
+            ("हिन्दी", "चीज़ें खोजें"), ("Español", "Buscar elementos"),
+            ("العربية", "البحث عن عناصر"), ("Français", "Rechercher des éléments"),
+            ("বাংলা", "বিষয় খুঁজুন"), ("Português", "Procurar itens"),
+            ("Bahasa Indonesia", "Cari item"), ("اردو", "اشیا تلاش کریں"),
+        ):
+            with self.subTest(name=name):
+                previous = self.interface.read_bytes()
+                first = self.apply("codex", name)
+                self.assertEqual(first["status"], "translations_required")
+                self.assertEqual(self.interface.read_bytes(), previous)
+                self.assertEqual(self.apply("codex", name)["request_file"], first["request_file"])
+                rows = json.loads(Path(first["request_file"]).read_bytes())
+                self.assertEqual([r["source"] for r in rows], ["Find things"])
+                rows[0]["translation"] = translation
+                ready = self.root / "ready.json"
+                ready.write_text(json.dumps(rows), encoding="utf8")
+                self.assertEqual(self.apply("codex", name, import_file=ready)["missing"], 0)
+                self.assertEqual(menu.display_info(self.interface.read_bytes())[2].value, translation)
+                self.assertEqual(self.apply("codex", None)["changed"], 0)
+        self.apply("codex", "恢复原文")
+        self.assertFalse(self.interface.exists())
+
+    def test_partial_import_waits_for_remaining_translations(self):
+        self.put("Find things")
+        self.apply("codex", "简体中文")
+        previous = self.interface.read_bytes()
+        extra = self.skills / "second/SKILL.md"
+        extra.parent.mkdir()
+        extra.write_bytes(self.original.replace(b"demo", b"second"))
+        request = self.apply("codex", "法语")
+        rows = json.loads(Path(request["request_file"]).read_bytes())
+        rows[0]["translation"] = "Rechercher"
+        ready = self.root / "partial.json"
+        ready.write_text(json.dumps(rows[:1]), encoding="utf8")
+        result = self.apply("codex", "French", import_file=ready)
+        self.assertEqual((result["missing"], result["changed"]), (1, 0))
+        self.assertEqual(self.interface.read_bytes(), previous)
+        self.assertEqual(self.apply("codex", None)["language"], "zh-CN")
+
+    def test_names_and_variants(self):
+        for name in ("巴西葡萄牙语", "Português do Brasil", "Brazilian Portuguese", "pt_BR"):
+            self.assertEqual(menu.select_language(name), "pt-br")
+        self.assertNotEqual(menu.select_language("葡萄牙语"), menu.select_language("葡萄牙语（葡萄牙）"))
+        with self.assertRaisesRegex(ValueError, "Hindi"):
+            menu.select_language("印度")
+
+    def test_clean_installer_copies_only_requested_pack(self):
+        checkout = Path(__file__).resolve().parents[1]
+        env = dict(os.environ, HOME=str(self.root), USERPROFILE=str(self.root),
+                   CODEX_HOME=str(self.root / "codex"), SKILL_MENU_LANGUAGE_STATE=str(self.root / "state"),
+                   PYTHONIOENCODING="utf-8")
+        dest = self.root / "codex/skills/skill-menu-language"
+        subprocess.run([sys.executable, str(checkout / "install.py"), "--host", "codex", "--defer"],
+                       env=env, capture_output=True, check=True)
+        self.assertTrue((dest / "installation.json").is_file())
+        self.assertFalse((dest / "packs").exists())
+        self.assertFalse((self.root / "state").exists())
+        first = subprocess.run([sys.executable, str(checkout / "install.py"), "--host", "codex",
+                                "--language", "Français"], env=env, capture_output=True, check=True)
+        self.assertIn(b"translations_required", first.stdout)
+        self.assertFalse((dest / "packs").exists())
+        self.assertFalse((dest / "docs").exists())
+        subprocess.run([sys.executable, str(dest / "skill_language.py"), "--language", "中文"],
+                       env=env, capture_output=True, check=True)
+        self.assertEqual([p.name for p in (dest / "packs").iterdir()], ["zh-CN.json"])
+        self.assertFalse((dest / "translations.json").exists())
+
     def test_plugin_menu_changes_one_string_and_restores(self):
         path = self.skills / ".codex-plugin" / "plugin.json"
         path.parent.mkdir()
@@ -93,7 +169,7 @@ class NativeMenuTest(unittest.TestCase):
                     b'"shortDescription":"Search"}\r\n}\r\n')
         path.write_bytes(original)
         self.catalog.write_text(json.dumps({
-            menu.phrase_id("plugin:demo", "Search"): {"ja": "検索"}
+            menu.phrase_id("plugin:demo", "Search"): "検索"
         }), encoding="utf8")
         self.assertEqual(self.apply("codex", "ja")["changed"], 1)
         self.assertEqual(path.read_bytes(), original.replace(b'"shortDescription":"Search"',

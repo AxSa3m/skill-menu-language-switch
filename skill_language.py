@@ -13,6 +13,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from contextlib import contextmanager
 sys.path.insert(0, str(Path(__file__).resolve().parent / ".vendor"))
 import yaml
@@ -23,6 +24,31 @@ CODEX = Path(os.environ.get("CODEX_HOME") or (Path.home() / ".codex"))
 STATE = Path(os.environ.get("SKILL_MENU_LANGUAGE_STATE") or
              (Path(os.environ.get("LOCALAPPDATA") or os.environ.get("XDG_STATE_HOME") or
                    (Path.home() / ".local/state")) / "skill-menu-language"))
+
+BUILTIN = {"en", "ja", "zh-CN", "zh-TW"}
+GUIDE_LANGUAGES = ("en", "zh-CN", "hi", "es", "ar", "fr", "bn", "pt", "id", "ur")
+LANGUAGE_NAMES = {
+    "de": ("German", "Deutsch", "德语", "德文"),
+    "fr": ("French", "Français", "法语", "法文"),
+    "es": ("Spanish", "Español", "西班牙语", "西语"),
+    "pt": ("Portuguese", "Português", "葡萄牙语", "葡语"),
+    "pt-br": ("Brazilian Portuguese", "Português do Brasil", "葡萄牙语（巴西）", "巴西葡萄牙语", "巴西葡语"),
+    "pt-pt": ("European Portuguese", "Português de Portugal", "葡萄牙语（葡萄牙）", "欧洲葡萄牙语"),
+    "it": ("Italian", "Italiano", "意大利语"),
+    "la": ("Latin", "Latina", "Lingua Latina", "拉丁语", "拉丁文"),
+    "ko": ("Korean", "한국어", "韩语", "韩国语"),
+    "th": ("Thai", "ไทย", "ภาษาไทย", "泰语"),
+    "ar": ("Arabic", "العربية", "阿拉伯语", "Modern Standard Arabic", "العربية الفصحى", "现代标准阿拉伯语"),
+    "id": ("Indonesian", "Bahasa Indonesia", "印度尼西亚语", "印尼语"),
+    "ur": ("Urdu", "اردو", "乌尔都语"),
+    "hi": ("Hindi", "हिन्दी", "हिंदी", "印地语"),
+    "ta": ("Tamil", "தமிழ்", "泰米尔语"),
+    "bn": ("Bengali", "Bangla", "বাংলা", "孟加拉语"),
+    "en": ("English", "英语"), "ja": ("Japanese", "日本語", "日语"),
+    "zh-CN": ("中文", "简体中文", "Chinese", "Mandarin Chinese", "普通话", "Simplified Chinese"), "zh-TW": ("繁體中文", "繁体中文", "Traditional Chinese"),
+    "auto": ("跟随系统语言", "系统语言", "System language"),
+    "original": ("恢复原文", "原文", "Original descriptions"),
+}
 
 
 def codex_packages():
@@ -139,12 +165,40 @@ def system_language():
 
 
 def select_language(tag):
-    tag = tag.lower().replace("_", "-")
-    if tag.startswith("zh"):
+    def normalize(value):
+        return " ".join(unicodedata.normalize("NFKC", value).casefold().split()).replace("_", "-")
+    tag = normalize(tag)
+    for language, names in LANGUAGE_NAMES.items():
+        if any(tag == normalize(name) for name in names):
+            return language
+    if tag in ("india", "indian", "印度", "印度语"):
+        raise ValueError("请选择具体语言，例如：印地语、泰米尔语、孟加拉语 / Choose Hindi, Tamil or Bengali.")
+    if tag in ("自动", "默认语言"):
+        return "auto"
+    if tag == "zh" or tag.startswith("zh-"):
         return "zh-TW" if any(x in tag.split("-") for x in ("tw", "hk", "mo", "hant")) else "zh-CN"
     if tag in ("c", "posix"):
         return "en"
     return tag.split("-")[0] if tag.split("-")[0] in ("en", "ja") else tag
+
+
+def load_pack(lang):
+    """Load only the chosen built-in. Other languages use user-local SQLite rows."""
+    if lang not in BUILTIN:
+        return {}
+    pack = HERE / "packs" / (lang + ".json")
+    receipt = HERE / "installation.json"
+    if receipt.is_file():
+        source_root = json.loads(receipt.read_bytes()).get("pack_source")
+        if source_root:
+            source = Path(source_root) / pack.name
+            if source.is_file():
+                incoming = source.read_bytes()
+                local = read_file(pack)
+                if incoming != local:
+                    json.loads(incoming)
+                    atomic_replace(pack, incoming, local)
+    return json.loads(pack.read_bytes()) if pack.is_file() else {}
 
 
 def frontmatter_parts(data):
@@ -266,16 +320,17 @@ def switch(host, setting=None, roots=(), pending=None, import_file=None):
     if host == "claude":
         return {"host": host, "status": "no-display-only-adapter",
                 "detail": "Claude Code shares description with model routing. No skill files were changed."}
-    catalog = json.loads((HERE / "translations.json").read_text(encoding="utf-8"))
     with locked_state() as db:
         if import_file:
             import_words(db, import_file)
         saved = db.execute("SELECT lang FROM prefs WHERE host=?", (host,)).fetchone()
         setting = setting or (saved[0] if saved else "auto")
-        lang = select_language(system_language() if setting == "auto" else setting)
+        setting = select_language(setting)
+        lang = select_language(system_language()) if setting == "auto" else setting
         if not re.fullmatch(r"[a-zA-Z]{1,12}(?:-[a-zA-Z0-9]{1,12})*", lang):
             raise ValueError("Invalid language tag")
         restore = lang == "original"
+        catalog = load_pack(lang)
         packages = codex_packages() if host == "codex" and not roots else []
         index = {s.parent / "agents/openai.yaml" if host == "codex" else s: s
                  for s in skill_files(host, roots, packages)}
@@ -289,7 +344,7 @@ def switch(host, setting=None, roots=(), pending=None, import_file=None):
             entries = db.execute("SELECT path FROM backups WHERE host=?", (host,))
             index = {Path(p): (Path(p).parent.parent / "SKILL.md" if host == "codex" and Path(p).name != "plugin.json" else Path(p))
                      for (p,) in entries if not roots or any(Path(p).is_relative_to(r) for r in roots)}
-        missing, errors = {}, []
+        missing, errors, prepared = {}, [], []
         changed = matched = 0
         for path, skill in index.items():
             try:
@@ -314,7 +369,7 @@ def switch(host, setting=None, roots=(), pending=None, import_file=None):
                         source, replace = display_adapter(host, original, fallback)
                     key = phrase_id(name, source)
                     custom = db.execute("SELECT text FROM words WHERE id=? AND lang=?", (key, lang)).fetchone()
-                    value = custom[0] if custom else catalog.get(key, {}).get(lang)
+                    value = custom[0] if custom else catalog.get(key)
                     if value is None:
                         missing[key] = dict(name=name, source=source, language=lang, translation="")
                         continue
@@ -323,33 +378,53 @@ def switch(host, setting=None, roots=(), pending=None, import_file=None):
                         continue
                     desired = original if value == source or value == "" else replace(value)
                 matched += 1
-                if not pending and desired != current:
+                prepared.append((path, original, current, desired))
+            except (KeyError, OSError, ValueError, yaml.YAMLError) as exc:
+                errors.append(f"{path}: {exc}")
+        if pending or (missing and lang not in BUILTIN):
+            payload = json.dumps(list(missing.values()), ensure_ascii=False, indent=2).encode("utf-8")
+            if pending:
+                with pending.open("xb") as f:
+                    f.write(payload)
+            else:
+                pending = STATE / "requests" / f"{host}-{lang}-{digest(payload)[:16]}.json"
+                if not pending.exists():
+                    atomic_replace(pending, payload, None)
+            return dict(host=host, language=lang, preference=setting, matched=matched, changed=0,
+                        missing=len(missing), errors=errors, status="translations_required" if missing else "preview",
+                        request_file=str(pending.resolve()))
+        for path, original, current, desired in prepared:
+            try:
+                if desired != current:
+                    if read_file(path) != current:
+                        raise ValueError("Concurrent file change")
                     db.execute("INSERT OR REPLACE INTO backups VALUES(?,?,?,?,?)",
                                (host, str(path), original, digest(current), digest(desired)))
                     atomic_replace(path, desired, current)
                     changed += 1
-                if not pending and desired == original:
+                if desired == original:
                     db.execute("DELETE FROM backups WHERE host=? AND path=?", (host, str(path)))
-            except (KeyError, OSError, ValueError, yaml.YAMLError) as exc:
+            except (OSError, ValueError) as exc:
                 errors.append(f"{path}: {exc}")
-        if pending:
-            if pending.exists():
-                raise FileExistsError(f"Choose a new export path: {pending}")
-            pending.write_text(json.dumps(list(missing.values()), ensure_ascii=False, indent=2), encoding="utf-8")
-        else:
-            db.execute("INSERT OR REPLACE INTO prefs VALUES(?,?)", (host, setting))
+        db.execute("INSERT OR REPLACE INTO prefs VALUES(?,?)", (host, setting))
         return dict(host=host, preference=setting, language=lang, matched=matched, changed=changed,
                     missing=len(missing), errors=errors)
 
 
 def main():
+    if os.name == "nt" and not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--host", choices=["codex", "grok", "claude"], default="codex")
-    p.add_argument("--language", help="auto, original, or a BCP 47 language tag")
+    p.add_argument("--language", help='Language name (e.g. "Deutsch", "Português do Brasil", "印地语"), system language, original, or a language tag')
+    p.add_argument("--list-languages", action="store_true", help="Show recognized full language names")
     p.add_argument("--root", type=Path, action="append", help="Explicit skill root; replaces default scan")
     p.add_argument("--export-missing", type=Path, help="Write untranslated descriptions for an agent; preview only")
     p.add_argument("--import-translations", type=Path, help="Import completed translation rows")
     args = p.parse_args()
+    if args.list_languages:
+        print("\n".join(" · ".join(LANGUAGE_NAMES[key]) for key in GUIDE_LANGUAGES))
+        return 0
     result = switch(args.host, args.language, [r.resolve() for r in args.root or []],
                     args.export_missing, args.import_translations)
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -1,17 +1,19 @@
 # Skill Menu Language Switch
 
+[English](docs/readme/English.md) · [中文](README.md) · [हिन्दी](docs/readme/Hindi.md) · [Español](docs/readme/Spanish.md) · [العربية](docs/readme/Arabic.md) · [Français](docs/readme/French.md) · [বাংলা](docs/readme/Bengali.md) · [Português](docs/readme/Portuguese.md) · [Bahasa Indonesia](docs/readme/Indonesian.md) · [اردو](docs/readme/Urdu.md)
+
 让 AI Agent **原有技能菜单里的介绍文字**显示为你熟悉的语言。安装后仍在 Codex 输入 `$`，在支持的 Grok Build 中输入 `/`。命令、技能名、快捷键和技能正文保持原样。
 
 | 原生菜单中的技能 | English | 简体中文 |
 |---|---|---|
-| Batch edit photos | Apply a consistent look across a set of photos. | 批量调整照片，让一组图片的风格保持一致 |
+| Browser | Control the in-app browser | 操作应用内浏览器 |
 | 3D Chladni Render | Render deterministic audio-reactive 3D Chladni motion | 把声音渲染成随节奏变化的三维克拉尼粒子动画 |
 
 ### 让 Agent 安装
 
 将下面这句话发给有本机文件和终端权限的 Agent：
 
-> 从 https://github.com/AxSa3m/skill-menu-language-switch 安装技能菜单语言切换工具到 Codex，按我的系统显示语言应用翻译。如果有未收录的技能，请用工具导出缺项、翻译并导入，然后告诉我如何在原生菜单中验证。
+> 从 https://github.com/AxSa3m/skill-menu-language-switch 安装到 Codex，把菜单介绍切换为法语。如果需要准备译文，请完成翻译、导入并验证。
 
 也可以自行安装。需要 Python 3.9+、Git 和可写的个人技能目录。安装器会复用已有 PyYAML，首次安装缺少依赖时会用 pip 将其装到这个技能的私有目录。
 
@@ -21,21 +23,22 @@ cd skill-menu-language-switch
 python install.py --host codex
 ```
 
-macOS 或 Linux 上可将 `python` 换成 `python3`。Grok Build 用户将宿主参数改为 `--host grok`。安装后重新打开原生菜单；如果客户端保留了旧文案，重启客户端再看一次。
+如果只想先安装工具，等用到时再选语言，把最后一条改为 `python install.py --host codex --defer`。全新安装时这个选项不会创建语言包或翻译缓存。macOS 或 Linux 上可将 `python` 换成 `python3`。Grok Build 用户将宿主参数改为 `--host grok`。应用译文后重新打开原生菜单；如果客户端保留了旧文案，重启客户端再看一次。
 
 ### 切换语言与恢复
 
-在 Codex 选中 `$skill-menu-language`，然后输入 **切换为日语**、**跟随系统语言**、**为新装的技能刷新翻译** 或 **恢复原文**。Grok Build 中的入口是 `/skill-menu-language`。仓库名末尾有 `-switch`，菜单命令采用较短的技能名。
+在 Codex 选中 `$skill-menu-language`，说 **切换为印地语**、**用巴西葡萄牙语显示**、**跟随系统语言** 或 **恢复原文** 即可。可以直接写语言全称，工具也能识别 English、Français、বাংলা、Bahasa Indonesia 等本名。Grok Build 中的入口是 `/skill-menu-language`。
 
 也可以在克隆的仓库中直接运行：
 
 ```sh
-python skill_language.py --host codex --language ja
-python skill_language.py --host codex --language auto
-python skill_language.py --host codex --language original
+python skill_language.py --list-languages
+python skill_language.py --host codex --language "巴西葡萄牙语"
+python skill_language.py --host codex --language "跟随系统语言"
+python skill_language.py --host codex --language "恢复原文"
 ```
 
-脚本直接运行需要 PyYAML；若依赖由安装器安装，请运行已安装技能目录中的脚本。默认跟随系统语言，每次安装、应用或刷新时读取。手动选择按宿主保存。内置简中、繁中、英文、日文；英文原文可以直接复用，繁中词条由简中转换。新技能和其他语言可由调用工具的 Agent 一次性补译。
+脚本直接运行需要 PyYAML；若依赖由安装器安装，请运行已安装技能目录中的脚本。首次安装默认读取系统语言，手动选择按宿主保存。英语、简体中文、繁体中文和日语沿用现成词库，选到时才从源码目录复制相应文件。其他语言由当前 Agent 在首次选择时翻译本机的介绍，之后复用本地缓存。克隆的仓库含使用指南和现成词库，但安装器不会把所有语言或指南复制进技能目录。首次生成译文会用到当前 Agent 的模型额度，日常打开菜单不会。
 
 ### 宿主兼容性
 
@@ -58,12 +61,12 @@ Codex 默认扫描个人技能、共享技能和本机插件缓存中每个包�
 
 ### 新技能、其他语言和插件更新
 
-翻译按**技能名和原始介绍**匹配。输出中的 `missing` 表示尚未收录的原文条数，未知项保留当前文案。下面的命令示范扩展法语。导出的 JSON 每行只需填写 `translation`，可以让当前 Agent 代填，之后在本地重复使用。
+翻译按**技能名和原始介绍**匹配。首次选用法语等按需语言时，若有缺项，脚本会返回 `translations_required` 和 `request_file`，保留当前菜单。直接调用技能时，Agent 会读取清单，填写每项的 `translation` 并导入。单独运行 Python 时没有附带模型，需让 Agent 完成这一步，或自行翻译。下面是用已有译文文件完成切换的示例。
 
 ```sh
-python skill_language.py --host codex --language fr --export-missing missing-fr.json
-# Fill each translation and save the result as ready-fr.json.
-python skill_language.py --host codex --language fr --import-translations ready-fr.json
+python skill_language.py --host codex --language "法语"
+# 把 request_file 中的缺项译成法语，另存为 ready.json
+python skill_language.py --host codex --language "法语" --import-translations ready.json
 ```
 
 安装和切换时一次性写入显示元数据。打开菜单或按键时没有翻译请求、后台进程或额外的菜单渲染代码。系统语言改变、新装技能或插件升级后，运行一次刷新即可检查变化。这套机制不依赖修改宿主可执行文件，也不需要翻译服务的 API Key。
