@@ -1,0 +1,3 @@
+interface:
+  display_name: "Skill Menu Language"
+  short_description: "Switch the language of skill menu descriptions"
