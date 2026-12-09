@@ -6,6 +6,10 @@
 
 ![وصف مهارة 3D Chladni Render في قائمة Codex بالإنجليزية ثم بالصينية المبسطة](../images/skill-menu-before-after.png)
 
+![وصف إضافة Template Creator في قائمة @ في Codex بالإنجليزية في الأعلى وبالصينية المبسطة في الأسفل](../images/codex-plugin-template-creator-before-after.png)
+
+![وصف إضافة المتصفح في قائمة @ في Codex بالإنجليزية في الأعلى وبالصينية المبسطة في الأسفل](../images/codex-plugin-browser-before-after.png)
+
 ## التثبيت
 
 اطلب من وكيل لديه صلاحية استخدام الطرفية تثبيت الأداة من هذا المستودع لـ Codex وعرض أوصاف القائمة بالعربية. للتثبيت اليدوي، نفّذ الأوامر التالية باستخدام Git وPython بإصدار 3.9 أو أحدث.

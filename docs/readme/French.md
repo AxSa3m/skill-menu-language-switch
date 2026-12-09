@@ -6,6 +6,10 @@
 
 ![La même compétence 3D Chladni Render dans Codex, avec sa description en anglais puis en chinois simplifié](../images/skill-menu-before-after.png)
 
+![Menu @ de Codex, description du plugin Template Creator en anglais en haut et en chinois simplifié en bas](../images/codex-plugin-template-creator-before-after.png)
+
+![Menu @ de Codex, description du plugin navigateur en anglais en haut et en chinois simplifié en bas](../images/codex-plugin-browser-before-after.png)
+
 ## Installation
 
 Demandez à un agent ayant accès au terminal d’installer ce dépôt pour Codex et d’afficher les descriptions en français. Pour une installation manuelle, utilisez Git et Python 3.9 ou ultérieur.

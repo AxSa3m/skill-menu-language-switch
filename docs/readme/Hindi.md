@@ -6,6 +6,10 @@
 
 ![Codex मेनू में 3D Chladni Render का विवरण ऊपर अंग्रेज़ी में और नीचे सरलीकृत चीनी में](../images/skill-menu-before-after.png)
 
+![Codex के @ मेनू में Template Creator प्लगइन का विवरण ऊपर अंग्रेज़ी में और नीचे सरलीकृत चीनी में](../images/codex-plugin-template-creator-before-after.png)
+
+![Codex के @ मेनू में ब्राउज़र प्लगइन का विवरण ऊपर अंग्रेज़ी में और नीचे सरलीकृत चीनी में](../images/codex-plugin-browser-before-after.png)
+
 ## स्थापना
 
 टर्मिनल चला सकने वाले एजेंट से कहें कि वह इस रिपॉज़िटरी से Codex के लिए टूल इंस्टॉल करे और मेनू के विवरण हिन्दी में दिखाए। खुद इंस्टॉल करने के लिए Git और Python 3.9 या उसके बाद के संस्करण के साथ ये कमांड चलाएँ।

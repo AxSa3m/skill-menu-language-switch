@@ -6,6 +6,10 @@
 
 ![The same 3D Chladni Render skill in the Codex menu, with its description in English above and Simplified Chinese below](../images/skill-menu-before-after.png)
 
+![The Template Creator plugin in the Codex @ menu, with the English description above and Simplified Chinese below](../images/codex-plugin-template-creator-before-after.png)
+
+![The browser plugin in the Codex @ menu, with the English description above and Simplified Chinese below](../images/codex-plugin-browser-before-after.png)
+
 ## Install
 
 Ask an agent with terminal access to install this repository for Codex and switch the menu descriptions to English. To install by hand, run these commands with Git and Python 3.9 or later.

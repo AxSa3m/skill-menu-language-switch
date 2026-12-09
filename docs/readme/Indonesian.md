@@ -6,6 +6,10 @@
 
 ![Deskripsi 3D Chladni Render di menu Codex dalam bahasa Inggris di atas dan bahasa Mandarin dengan aksara sederhana di bawah](../images/skill-menu-before-after.png)
 
+![Deskripsi plugin Template Creator di menu @ Codex dalam bahasa Inggris di atas dan bahasa Mandarin beraksara sederhana di bawah](../images/codex-plugin-template-creator-before-after.png)
+
+![Deskripsi plugin peramban di menu @ Codex dalam bahasa Inggris di atas dan bahasa Mandarin beraksara sederhana di bawah](../images/codex-plugin-browser-before-after.png)
+
 ## Instalasi
 
 Minta agen yang memiliki akses terminal untuk memasang alat ini dari repositori ini ke Codex dan menampilkan deskripsi dalam bahasa Indonesia. Untuk memasangnya sendiri, jalankan perintah berikut dengan Git dan Python 3.9 atau yang lebih baru.

@@ -8,6 +8,10 @@
 
 ![Codex 的同一个 3D Chladni Render 技能，上方显示英文介绍，下方显示简体中文介绍。](docs/images/skill-menu-before-after.png)
 
+![Codex 的 @ 插件菜单，Template Creator 的英文和简体中文介绍上下对照](docs/images/codex-plugin-template-creator-before-after.png)
+
+![Codex 的 @ 插件菜单，浏览器 的英文和简体中文介绍上下对照](docs/images/codex-plugin-browser-before-after.png)
+
 ### 让 Agent 安装
 
 将下面这句话发给有本机文件和终端权限的 Agent：

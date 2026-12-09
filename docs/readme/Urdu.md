@@ -6,6 +6,10 @@
 
 ![Codex مینو میں 3D Chladni Render کی تفصیل اوپر انگریزی میں اور نیچے آسان چینی رسم الخط میں](../images/skill-menu-before-after.png)
 
+![Codex کے @ مینو میں Template Creator پلگ ان کی تفصیل اوپر انگریزی میں اور نیچے آسان چینی رسم الخط میں](../images/codex-plugin-template-creator-before-after.png)
+
+![Codex کے @ مینو میں براؤزر پلگ ان کی تفصیل اوپر انگریزی میں اور نیچے آسان چینی رسم الخط میں](../images/codex-plugin-browser-before-after.png)
+
 ## تنصیب
 
 کسی ایسے ایجنٹ سے جسے ٹرمینل تک رسائی ہو، کہیں کہ اس ریپوزٹری سے Codex کے لیے ٹول نصب کرے اور مینو کی تفصیل اردو میں دکھائے۔ خود نصب کرنے کے لیے Git اور Python 3.9 یا اس سے جدید ورژن کے ساتھ یہ کمانڈز چلائیں۔
