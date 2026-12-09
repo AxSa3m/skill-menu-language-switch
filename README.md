@@ -4,10 +4,7 @@
 
 让 AI Agent **原有技能菜单里的介绍文字**显示为你熟悉的语言。安装后仍在 Codex 输入 `$`，在支持的 Grok Build 中输入 `/`。命令、技能名、快捷键和技能正文保持原样。
 
-| 原生菜单中的技能 | English | 简体中文 |
-|---|---|---|
-| Browser | Control the in-app browser | 操作应用内浏览器 |
-| 3D Chladni Render | Render deterministic audio-reactive 3D Chladni motion | 把声音渲染成随节奏变化的三维克拉尼粒子动画 |
+![Codex 的同一个 3D Chladni Render 技能，上方显示英文介绍，下方显示简体中文介绍。](docs/images/skill-menu-before-after.png)
 
 ### 让 Agent 安装
 

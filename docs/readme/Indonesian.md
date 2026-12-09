@@ -2,6 +2,8 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
+![Deskripsi 3D Chladni Render di menu Codex dalam bahasa Inggris di atas dan bahasa Mandarin dengan aksara sederhana di bawah](../images/skill-menu-before-after.png)
+
 ## Instalasi
 
 Minta agen yang memiliki akses terminal untuk memasang alat ini dari repositori ini ke Codex dan menampilkan deskripsi dalam bahasa Indonesia. Untuk memasangnya sendiri, jalankan perintah berikut dengan Git dan Python 3.9 atau yang lebih baru.

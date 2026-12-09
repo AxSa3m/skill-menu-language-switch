@@ -2,6 +2,8 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
+![Codex মেনুতে 3D Chladni Render-এর বিবরণ প্রথমে ইংরেজিতে, পরে সরলীকৃত চীনা ভাষায়](../images/skill-menu-before-after.png)
+
 ## ইনস্টলেশন
 
 টার্মিনাল ব্যবহার করতে পারে এমন এজেন্টকে বলুন এই রিপোজিটরি থেকে Codex-এর জন্য টুলটি ইনস্টল করে মেনুর বিবরণ বাংলায় দেখাতে। নিজে ইনস্টল করতে Git এবং Python 3.9 বা পরবর্তী সংস্করণ দিয়ে এই কমান্ডগুলো চালান।

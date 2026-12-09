@@ -2,6 +2,8 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
+![وصف مهارة 3D Chladni Render في قائمة Codex بالإنجليزية ثم بالصينية المبسطة](../images/skill-menu-before-after.png)
+
 ## التثبيت
 
 اطلب من وكيل لديه صلاحية استخدام الطرفية تثبيت الأداة من هذا المستودع لـ Codex وعرض أوصاف القائمة بالعربية. للتثبيت اليدوي، نفّذ الأوامر التالية باستخدام Git وPython بإصدار 3.9 أو أحدث.

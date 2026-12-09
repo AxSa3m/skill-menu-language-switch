@@ -2,6 +2,8 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
+![A mesma habilidade 3D Chladni Render no menu do Codex, com a descrição em inglês e depois em chinês simplificado](../images/skill-menu-before-after.png)
+
 ## Instalação
 
 Peça a um agente com acesso ao terminal que instale este repositório para o Codex e apresente as descrições em português. Para instalar manualmente, execute os comandos abaixo com Git e Python 3.9 ou superior.

@@ -2,6 +2,8 @@
 
 [English](English.md) · [中文](../../README.md) · [हिन्दी](Hindi.md) · [Español](Spanish.md) · [العربية](Arabic.md) · [Français](French.md) · [বাংলা](Bengali.md) · [Português](Portuguese.md) · [Bahasa Indonesia](Indonesian.md) · [اردو](Urdu.md)
 
+![Codex مینو میں 3D Chladni Render کی تفصیل اوپر انگریزی میں اور نیچے آسان چینی رسم الخط میں](../images/skill-menu-before-after.png)
+
 ## تنصیب
 
 کسی ایسے ایجنٹ سے جسے ٹرمینل تک رسائی ہو، کہیں کہ اس ریپوزٹری سے Codex کے لیے ٹول نصب کرے اور مینو کی تفصیل اردو میں دکھائے۔ خود نصب کرنے کے لیے Git اور Python 3.9 یا اس سے جدید ورژن کے ساتھ یہ کمانڈز چلائیں۔
